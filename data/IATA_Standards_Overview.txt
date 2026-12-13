@@ -1,0 +1,28 @@
+IATA STANDARDS OVERVIEW FOR DELIVERY TEAMS
+
+SYNTHETIC SAMPLE DOCUMENT. Created for the Enterprise Knowledge Assistant training project. Not real Coforge or client material.
+
+Document ID: CMP-IATA-02 | Owner: Coforge Travel Practice, Compliance Office | Version 2.0
+
+This overview summarises the IATA standards that Coforge delivery teams meet most often. It is a quick reference; always check the current IATA publication for the authoritative text.
+
+1. RESOLUTION 722 - ELECTRONIC TICKETS
+Defines the electronic ticket (ET) record. A ticket number has 13 digits: a 3-digit airline accounting code, followed by a 10-digit serial number. Example: 125-2345678901, where 125 is the airline code. Each ticket holds up to 4 flight coupons; longer itineraries use conjunction tickets.
+
+2. RESOLUTION 725 - EMD
+Defines the Electronic Miscellaneous Document used for ancillaries and fees. EMD-A must be associated with a ticket coupon; EMD-S is standalone (for example a lounge pass).
+
+3. RESOLUTION 830d - PASSENGER CONTACT INFORMATION
+Agents must pass the passenger's contact details (email and mobile number) to the airline so the airline can notify the passenger of disruptions. In the PNR this is sent with SSR CTCE (email) and SSR CTCM (mobile). If the passenger refuses, SSR CTCR must be added.
+
+4. NDC (NEW DISTRIBUTION CAPABILITY)
+NDC is an XML standard for airline offer and order messages. Coforge projects currently implement NDC schema version 21.3. Core message pairs: AirShopping, OfferPrice, OrderCreate, OrderRetrieve, OrderChange, OrderCancel. NDC orders use an Order ID instead of a traditional PNR, although many airlines still create a PNR in the background.
+
+5. ONE ORDER
+ONE Order replaces separate PNR, e-ticket and EMD records with a single customer order record. It is a target-state standard; Coforge teams should design new order management components to be ONE Order ready (separate offer, order and servicing concepts).
+
+6. BSP REPORTING
+Agents report sales and refunds to BSP using the DISH (Data Interchange Specifications Handbook) format. Refunds must be reported in the same BSP period they are processed. A refund for a ticket must be submitted within 12 months of the ticket expiry date or it will be rejected with reason code RFND-EXP.
+
+7. IATA PASSENGER SERVICES CONFERENCE RESOLUTIONS (PSCRM)
+Coforge engagements should reference the current year's Passenger Services Conference Resolutions Manual for baggage (Resolution 302, baggage rule selection), interlining and ticketing rules.

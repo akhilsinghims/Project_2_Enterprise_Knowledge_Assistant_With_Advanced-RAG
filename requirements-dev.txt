@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8.0
+# Only used by scripts/generate_sample_docs.py to rebuild the sample PDFs
+reportlab>=4.0

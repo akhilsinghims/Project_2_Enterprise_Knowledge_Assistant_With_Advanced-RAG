@@ -1,0 +1,41 @@
+DYNAMIC PACKAGING AND FARE RULES
+
+SYNTHETIC SAMPLE DOCUMENT. Created for the Enterprise Knowledge Assistant training project. Not real Coforge or client material.
+
+Document ID: TOP-PKG-09 | Owner: Coforge Travel Practice, Tour Operator Desk | Version 1.4
+
+1. WHAT IS DYNAMIC PACKAGING
+
+Dynamic packaging combines separately sourced components (flight, hotel, transfer, activity) into a single package priced at booking time. Unlike a pre-built brochure package, each component is priced live from its supplier and the package price is calculated by the packaging engine.
+
+2. PACKAGE PRICING RULES
+
+2.1 Package price = sum of component net rates + package markup. Standard markup is 12 percent for leisure packages and 8 percent for corporate packages.
+2.2 Opaque pricing: when a package includes a flight sold under an opaque fare (fare family code OPQ), the individual component prices must not be shown to the customer. Only the total package price may be displayed.
+2.3 A package must contain at least one transport component (flight or rail) and one accommodation component. A hotel-only booking is not a package and is priced under the standard hotel rules.
+2.4 Price guarantee: the quoted package price is held for 20 minutes. After that the engine must re-price every component before payment.
+
+3. FARE RULE CATEGORIES USED IN PACKAGES
+
+Package flights use ATPCO fare rule categories. The most important for packaging are:
+- Category 5 (Advance Purchase): package fares with fare basis starting PKGAP14 must be booked at least 14 days before departure.
+- Category 6 and 7 (Minimum and Maximum Stay): package fares require a Saturday night stay or a minimum of 3 nights.
+- Category 16 (Penalties): defines change and cancellation fees for the flight component.
+- Category 35 (Negotiated Fares): package-only net fares (fare basis suffix IT, for Inclusive Tour) may only be sold as part of a package and never as a standalone ticket.
+
+4. PACKAGE CANCELLATION RULES
+
+4.1 Cancellation of a whole package follows the strictest component rule plus the tour operator fee:
+- More than 60 days before departure: tour operator fee of 50 USD per person plus component penalties.
+- 30 to 60 days before departure: 25 percent of package price.
+- 15 to 29 days before departure: 50 percent of package price.
+- Fewer than 15 days before departure: 100 percent of package price (no refund).
+4.2 Cancelling one component only (for example the hotel) re-prices the remaining package. If the remaining components no longer form a valid package (see rule 2.3), any IT net fare must be re-issued at the published fare and the fare difference is charged to the customer.
+4.3 Customers covered by the EU Package Travel Directive may cancel without fee if unavoidable and extraordinary circumstances at the destination significantly affect the package (for example a natural disaster). Error code PKG-CXL-UEC is used in the booking engine to mark these cases.
+
+5. COMMON ENGINE ERROR CODES
+
+PKG-ERR-201  Component no longer available at quoted price; re-price required.
+PKG-ERR-204  Package validity rule 2.3 failed (missing transport or accommodation).
+PKG-ERR-310  IT net fare sold outside a package; booking blocked.
+PKG-CXL-UEC  Cancellation due to unavoidable and extraordinary circumstances; fees waived.

@@ -1,0 +1,26 @@
+# Core framework
+langchain>=0.3,<0.4
+langchain-core>=0.3,<0.4
+langchain-community>=0.3,<0.4
+langchain-text-splitters>=0.3,<0.4
+
+# LLM and embedding providers (selected at runtime through LLM_PROVIDER / EMBEDDING_PROVIDER)
+langchain-google-genai>=2.0
+langchain-openai>=0.2
+langchain-ollama>=0.2
+langchain-huggingface>=0.1
+sentence-transformers>=3.0
+
+# Retrieval
+faiss-cpu>=1.8
+rank-bm25>=0.2.2
+
+# Document loading
+pypdf>=4.0
+python-docx>=1.1
+
+# Configuration, reliability, UI
+pydantic>=2.7
+pydantic-settings>=2.3
+tenacity>=8.2
+streamlit>=1.38
