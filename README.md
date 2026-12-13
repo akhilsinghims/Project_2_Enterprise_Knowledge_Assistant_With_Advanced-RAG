@@ -93,6 +93,8 @@ Text version: `Documents -> Loader -> Chunking -> Embeddings -> FAISS` and `User
 
 ## Setup
 
+For complete step-by-step instructions using Visual Studio Code, including prerequisites, LLM options, testing and troubleshooting, see **[SETUP_AND_RUN_GUIDE.md](SETUP_AND_RUN_GUIDE.md)**.
+
 Requires Python 3.11 or later.
 
 ```powershell
